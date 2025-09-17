@@ -45,7 +45,11 @@ func norm(x, y, z float64) float64 {
 }
 
 // PointToGreatCircleDistance returns the distance from point p3 to great circle through p1, p2 (in meters)
-func PointToGreatCircleDistance(p1, p2, p3 LatLng) float64 {
+func PointToGreatCircleDistance(lat1, lng1, lat2, lng2, lat3, lng3 float64) float64 {
+	p1 := LatLng{lat1, lng1}
+	p2 := LatLng{lat2, lng2}
+	p3 := LatLng{lat3, lng3}
+
 	x1, y1, z1 := toVector(p1)
 	x2, y2, z2 := toVector(p2)
 	x3, y3, z3 := toVector(p3)

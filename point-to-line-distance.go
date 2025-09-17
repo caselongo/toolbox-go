@@ -9,7 +9,11 @@ type Point struct {
 	Y float64
 }
 
-func PointToLineDistance(p1, p2, p3 Point) float64 {
+func PointToLineDistance(x1, y1, x2, y2, x3, y3 float64) float64 {
+	p1 := Point{x1, y1}
+	p2 := Point{x2, y2}
+	p3 := Point{x3, y3}
+	
 	// Line coefficients for Ax + By + C = 0
 	A := p1.Y - p2.Y
 	B := p2.X - p1.X
